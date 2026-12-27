@@ -18,17 +18,21 @@ const total = (t: (typeof TRIPS)[number]) => t.travel + t.stay * (t.days - 1) + 
 export default function BudgetPlanner() {
   const [budget, setBudget] = useState(6000);
   const [days, setDays] = useState(3);
+  const [extra, setExtra] = useState({ location: "", guests: 1, stay: "Any stay", checkIn: "", checkOut: "" });
+
   useEffect(() => {
     const onSearch = (e: Event) => {
-      const { budget, days } = (e as CustomEvent<{ budget: number; days: number }>).detail;
+      const { budget, days, ...rest } = (e as CustomEvent<{ budget: number; days: number; location: string; guests: number; stay: string; checkIn: string; checkOut: string }>).detail;
+      setExtra(rest);
       setBudget(budget);
       setDays(days);
     };
     window.addEventListener("budget-search", onSearch);
     return () => window.removeEventListener("budget-search", onSearch);
   }, []);
-  const fits = TRIPS.filter((t) => t.days <= days && total(t) <= budget).sort((a, b) => total(b) - total(a));
-  const longEnough = TRIPS.filter((t) => t.days <= days);
+  const places = TRIPS.filter((t) => t.name.includes(extra.location));
+  const fits = places.filter((t) => t.days <= days && total(t) <= budget).sort((a, b) => total(b) - total(a));
+  const longEnough = places.filter((t) => t.days <= days);
   const cheapest = longEnough.length ? Math.min(...longEnough.map(total)) : 0;
 
   return (
@@ -53,11 +57,12 @@ export default function BudgetPlanner() {
             <article key={t.name} className="rounded-3xl bg-white p-5 text-black">
               <h3 className="font-display text-xl font-bold">{t.name}</h3>
               <p className="text-2xl font-bold">{rupees(total(t))}</p>
+              {extra.guests > 1 && <p className="text-sm font-semibold">{rupees(total(t) * extra.guests)} for {extra.guests} people</p>}
               <p className="text-sm">
                 {t.days} days · travel {rupees(t.travel)} · stay {rupees(t.stay * (t.days - 1))} · food {rupees(t.food * t.days)} · activities {rupees(t.fun)}
               </p>
               <a
-                href={`https://wa.me/?text=${encodeURIComponent(`Hello! I am interested in ${t.name}, ${t.days} days, about ${rupees(total(t))} per person.`)}`}
+                href={`https://wa.me/?text=${encodeURIComponent(`Hello! I am interested in ${t.name}, ${t.days} days, about ${rupees(total(t))} per person. People: ${extra.guests}. Stay: ${extra.stay}.${extra.checkIn ? ` Dates: ${extra.checkIn} to ${extra.checkOut}.` : ""}`)}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mt-4 inline-block rounded-full bg-accent-green px-4 py-2 text-sm font-semibold"
