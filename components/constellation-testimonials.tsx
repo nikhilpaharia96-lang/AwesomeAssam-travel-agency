@@ -3,10 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { Space_Mono } from "next/font/google";
 import clsx from "clsx";
 
-const mono = Space_Mono({ subsets: ["latin"], weight: ["400", "700"] });
+const mono = { className: "font-mono-brand" };
 
 interface Testimonial {
   id: number;

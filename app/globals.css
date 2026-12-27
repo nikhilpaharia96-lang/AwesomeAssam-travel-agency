@@ -54,3 +54,7 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+:root { --font-display: "Syne"; --font-body: "Space Grotesk"; }
+.font-playfair { font-family: "Playfair Display", Georgia, serif; }
+.font-mono-brand { font-family: "Space Mono", monospace; }

@@ -2,17 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import { Playfair_Display } from "next/font/google";
 import { gsap } from "@/lib/gsap-config";
 import Reveal from "@/components/ui/reveal";
 import TiltCard from "@/components/ui/tilt-card";
 import { useToast } from "@/components/ui/toast";
 
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
-});
+const playfair = { className: "font-playfair" };
 
 const GOLD = "#C9A26D";
 

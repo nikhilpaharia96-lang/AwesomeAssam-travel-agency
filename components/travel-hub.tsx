@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Playfair_Display } from "next/font/google";
 import GamosaBand from "@/components/gamosa-band";
 
-const playfair = Playfair_Display({ subsets: ["latin"], weight: ["600", "700"] });
+const playfair = { className: "font-playfair" };
 
 type Icon = "tour" | "stay" | "cab" | "boat" | "plane" | "paw" | "leaf" | "doc" | "homestay" | "outcab" | "ferry" | "trek";
 
