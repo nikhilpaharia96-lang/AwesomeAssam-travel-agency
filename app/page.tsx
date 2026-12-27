@@ -8,6 +8,7 @@ import ParallaxGallery from "@/components/parallax-gallery";
 import WhyChoose from "@/components/why-choose";
 import PopularSpots from "@/components/popular-spots";
 import { GamosaBorder, RiverBand, CultureShowcase, TeaBand } from "@/components/decor";
+import BudgetPlanner from "@/components/budget-planner";
 import Footer from "@/components/footer";
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <BudgetPlanner />
         <GamosaBorder />
         <RiverBand />
         <ExploreEscape />
