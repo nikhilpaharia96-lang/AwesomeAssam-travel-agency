@@ -3,22 +3,12 @@
 import { useState } from "react";
 import Image from "next/image";
 
-const ICONS = {
-  tour: "M4 20L10 7l4 8 2-3 4 8H4z",
-  stay: "M4 11l8-7 8 7v9H4zM10 20v-6h4v6",
-  cab: "M4 16v-4l2-5h12l2 5v4H4zM4 12h16M7 16v2M17 16v2",
-  boat: "M3 16h18l-3 4H6zM12 4v12M12 5l6 8h-6",
-  paw: "M8 17c0-5 8-5 8 0s-8 5-8 0zM6 10v1M10 6v1M14 6v1M18 10v1",
-  leaf: "M5 19C5 8 12 5 20 5c0 10-5 14-12 13M5 19l9-9",
-  doc: "M6 3h9l4 4v14H6zM9 12h7M9 16h7",
-  plane: "M3 13l18-8-6 16-3-6zM12 15l9-10",
-};
-type Icon = keyof typeof ICONS;
+type Icon = "tour" | "stay" | "cab" | "boat" | "plane" | "paw" | "leaf" | "doc" | "homestay" | "outcab" | "ferry" | "trek";
 
 const MAIN: [string, Icon][] = [["Tours", "tour"], ["Stays", "stay"], ["Cabs", "cab"], ["Cruises", "boat"]];
 const MORE: [string, Icon][] = [
   ["Airport pickup", "plane"], ["Wildlife safari", "paw"], ["Tea garden visits", "leaf"], ["Permit help", "doc"],
-  ["Homestays", "stay"], ["Outstation cabs", "cab"], ["River ferry trips", "boat"], ["Hill treks", "tour"],
+  ["Homestays", "homestay"], ["Outstation cabs", "outcab"], ["River ferry trips", "ferry"], ["Hill treks", "trek"],
 ];
 
 const img = (id: string) => `/travel-images/${id}.jpg`;
@@ -34,7 +24,7 @@ const VILLAGES = [
   { name: "Sualkuchi", note: "silk weavers", image: OFFERS[0].image, tilt: "-rotate-3" },
   { name: "Salmora, Majuli", note: "potters", image: OFFERS[2].image, tilt: "rotate-2" },
   { name: "Hajo", note: "bell metal craft", image: OFFERS[1].image, tilt: "rotate-3" },
-  { name: "Panimur", note: "waterfalls", image: OFFERS[3].image, tilt: "-rotate-2" },
+  { name: "Panimur", note: "waterfalls", image: "/hub/panimur.webp", tilt: "-rotate-2" },
 ];
 
 const ask = (topic: string) =>
@@ -43,10 +33,9 @@ const ask = (topic: string) =>
 function Tile({ label, icon, big }: { label: string; icon: Icon; big?: boolean }) {
   return (
     <a href={ask(label)} target="_blank" rel="noopener noreferrer"
-      className={`flex flex-col items-center gap-2 rounded-2xl p-3 text-center font-semibold hover:bg-emerald-50 ${big ? "bg-white text-sm shadow-sm" : "text-xs"}`}>
-      <svg viewBox="0 0 24 24" className={big ? "h-10 w-10" : "h-7 w-7"} fill="none" stroke="#0F6B4F" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-        <path d={ICONS[icon]} />
-      </svg>
+      className={`flex flex-col items-center gap-2 rounded-2xl p-1.5 text-center font-semibold hover:bg-emerald-50 ${big ? "bg-white text-sm shadow-sm" : "text-xs"}`}>
+      <Image src={`/hub/${icon}.webp`} alt="" width={120} height={120}
+        className={`mix-blend-multiply ${big ? "h-16 w-16 md:h-24 md:w-24" : "h-14 w-14 md:h-20 md:w-20"}`} />
       {label}
     </a>
   );
@@ -59,6 +48,11 @@ export default function TravelHub() {
   return (
     <section id="travel-hub" className="relative z-10 rounded-t-[32px] bg-neutral-100 px-4 py-10 text-text-primary md:px-10 md:py-16">
       <div className="mx-auto max-w-4xl">
+        <div className="relative mb-4 aspect-[4/3] overflow-hidden rounded-3xl md:aspect-[21/9]">
+          <Image src="/hub/banner.webp" alt="Illustration of tea gardens beside the Brahmaputra at sunrise" fill sizes="(min-width:896px) 896px, 100vw" className="object-cover object-[70%_center]" />
+          <h2 className="absolute left-5 top-5 max-w-[14rem] text-3xl font-bold leading-tight md:max-w-sm md:text-5xl">Where will Assam take you?</h2>
+        </div>
+
         <div className="grid grid-cols-4 gap-2 md:gap-4">
           {MAIN.map(([l, i]) => <Tile key={l} label={l} icon={i} big />)}
         </div>
