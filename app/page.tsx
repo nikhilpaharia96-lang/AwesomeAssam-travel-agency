@@ -10,6 +10,7 @@ import ParallaxGallery from "@/components/parallax-gallery";
 import WhyChoose from "@/components/why-choose";
 import PopularSpots from "@/components/popular-spots";
 import Footer from "@/components/footer";
+import AppNav from "@/components/app-nav";
 
 export default function Home() {
   return (
@@ -29,6 +30,8 @@ export default function Home() {
       </main>
       <p className="bg-black py-2 text-center text-xs text-white">Demo: images are AI-generated. Private agency, not a government website.</p>
       <Footer />
+      <div className="h-20 bg-black md:hidden" />
+      <AppNav />
     </>
   );
 }

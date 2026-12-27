@@ -92,7 +92,7 @@ export default function TravelHub() {
         </div>
 
         <div className="mt-10 overflow-hidden rounded-xl"><GamosaBand /></div>
-        <div className="mt-8 rounded-3xl bg-[#4A2E1B] p-5 text-center text-white md:p-8">
+        <div id="villages" className="mt-8 scroll-mt-20 rounded-3xl bg-[#4A2E1B] p-5 text-center text-white md:p-8">
           <h2 className={`${playfair.className} text-3xl font-bold text-amber-200 md:text-4xl`}>Unexplored villages of Assam</h2>
           <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
             {VILLAGES.map((v) => (
