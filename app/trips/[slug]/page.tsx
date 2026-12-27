@@ -1,4 +1,5 @@
 import Link from "next/link";
+import JoinButton from "@/components/join-button";
 import { notFound } from "next/navigation";
 import { TRIPS } from "@/lib/trips";
 
@@ -17,6 +18,7 @@ export default function Page({ params }: { params: { slug: string } }) {
       <p>{t.includes}</p>
       <h2 className="mt-6 text-xl font-bold">Before you join</h2>
       <p>Ages 18 and above. Carry your waste back and share your plan with family.</p>
+      <JoinButton slug={t.slug} />
       <a href={`https://wa.me/?text=${encodeURIComponent(`Hi, I want to join the group trip: ${t.name}`)}`} target="_blank" rel="noopener noreferrer"
         className="mt-8 block rounded-full bg-emerald-700 py-3 text-center font-semibold text-white">Join on WhatsApp</a>
     </main>
