@@ -54,17 +54,3 @@ body {
     scroll-behavior: auto !important;
   }
 }
-
-/* Assam decorations */
-.decor-fly { animation: decor-fly 22s linear infinite; }
-.decor-drift { animation: decor-drift 30s ease-in-out infinite alternate; }
-.decor-sway { animation: decor-sway 6s ease-in-out infinite alternate; transform-origin: top center; }
-.decor-mist { animation: decor-mist 24s ease-in-out infinite alternate; }
-@keyframes decor-fly { from { left: 100%; } to { left: -30%; } }
-@keyframes decor-drift { from { translate: 0 0; } to { translate: 40vw 0; } }
-@keyframes decor-sway { from { rotate: -4deg; } to { rotate: 4deg; } }
-@keyframes decor-mist { from { translate: -8% 0; } to { translate: 8% 0; } }
-@media (prefers-reduced-motion: reduce) {
-  .decor-fly, .decor-drift, .decor-sway, .decor-mist { animation: none; }
-  .decor-fly { left: 60%; }
-}
