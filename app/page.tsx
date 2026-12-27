@@ -7,7 +7,6 @@ import AdventuresGallery from "@/components/adventures-gallery";
 import ParallaxGallery from "@/components/parallax-gallery";
 import WhyChoose from "@/components/why-choose";
 import PopularSpots from "@/components/popular-spots";
-import BudgetPlanner from "@/components/budget-planner";
 import Footer from "@/components/footer";
 
 export default function Home() {
@@ -16,7 +15,6 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <BudgetPlanner />
         <ExploreEscape />
         <PopularDestinations />
         <LetsDrive />

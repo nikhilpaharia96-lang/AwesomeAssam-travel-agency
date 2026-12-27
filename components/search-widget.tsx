@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-// Sends budget and days to the planner below and scrolls to the results.
+// Collects the trip details and opens a WhatsApp enquiry.
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 export default function SearchWidget(_props: { progressRef?: React.MutableRefObject<number> }) {
   const [budget, setBudget] = useState("6000");
@@ -22,12 +22,15 @@ export default function SearchWidget(_props: { progressRef?: React.MutableRefObj
       if (tripDays < 2) return setError("Check-out must be after check-in.");
     }
     setError("");
-    window.dispatchEvent(
-      new CustomEvent("budget-search", {
-        detail: { budget: Number(budget), days: tripDays, location, guests: Number(guests), stay, checkIn, checkOut },
-      })
-    );
-    document.getElementById("budget")?.scrollIntoView({ behavior: "smooth" });
+    const message = [
+      "Hello! Please plan a trip.",
+      `Location: ${location || "Anywhere"}`,
+      checkIn ? `Dates: ${checkIn} to ${checkOut}` : `Days: ${tripDays}`,
+      `People: ${guests}`,
+      `Property: ${stay}`,
+      `Budget per person: up to ₹${budget}`,
+    ].join("\n");
+    window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, "_blank", "noopener");
   };
 
   const field = "mt-1 w-full rounded-xl border border-border-subtle bg-white px-3 py-2 text-sm text-black";
@@ -85,7 +88,7 @@ export default function SearchWidget(_props: { progressRef?: React.MutableRefObj
         </select>
       </label>
       <button onClick={search} className="col-span-2 rounded-full bg-accent-green px-6 py-3 font-semibold md:col-span-1">
-        Search trips
+        Ask on WhatsApp
       </button>
       {error && <p role="alert" className="col-span-2 text-sm text-red-700 md:col-span-4">{error}</p>}
     </div>
