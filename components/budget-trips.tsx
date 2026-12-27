@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { Playfair_Display } from "next/font/google";
+import GamosaBand from "@/components/gamosa-band";
+
+const playfair = Playfair_Display({ subsets: ["latin"], weight: ["600", "700"] });
 
 // SAMPLE data: replace with real trips and prices before launch.
 const TRIPS = [
@@ -21,9 +25,11 @@ export default function BudgetTrips() {
   const list = TRIPS.filter((t) => t.price <= budget && (!women || t.womenOnly));
 
   return (
-    <section id="budget-trips" className="relative z-10 bg-[#0F3D2E] px-4 py-12 text-white md:px-10 md:py-20">
+    <section id="budget-trips" className="relative z-10 bg-[#0F3D2E] text-white">
+      <GamosaBand />
+      <div className="px-4 py-12 md:px-10 md:py-20">
       <div className="mx-auto max-w-4xl">
-        <h2 className="text-3xl font-bold md:text-5xl">Small budget, new friends</h2>
+        <h2 className={`${playfair.className} text-4xl font-bold md:text-5xl`}>Small budget, new friends</h2>
         <p className="mt-3 max-w-md text-white/80">Pick what you can spend, join a group, split the costs.</p>
 
         <label htmlFor="budget" className="mt-8 block">
@@ -32,6 +38,14 @@ export default function BudgetTrips() {
         </label>
         <input id="budget" type="range" min={500} max={MAX} step={100} value={budget}
           onChange={(e) => setBudget(Number(e.target.value))} className="mt-2 w-full accent-amber-300" />
+        <div className="mt-2 flex flex-wrap gap-2">
+          {[1000, 2000, 3500, MAX].map((v) => (
+            <button key={v} type="button" onClick={() => setBudget(v)} aria-pressed={budget === v}
+              className={`rounded-full border border-amber-300 px-4 py-1.5 text-sm font-semibold ${budget === v ? "bg-amber-300 text-neutral-900" : "text-amber-200"}`}>
+              ₹{v.toLocaleString("en-IN")}
+            </button>
+          ))}
+        </div>
         <label className="mt-3 flex items-center gap-2 text-sm">
           <input type="checkbox" checked={women} onChange={(e) => setWomen(e.target.checked)} className="h-5 w-5 accent-amber-300" />
           Women-only groups
@@ -42,7 +56,7 @@ export default function BudgetTrips() {
         </p>
         <ul className="mt-3 grid gap-3 md:grid-cols-2">
           {list.map((t) => (
-            <li key={t.name} className="rounded-2xl bg-white p-4 text-neutral-900">
+            <li key={t.name} className="rounded-2xl border-t-4 border-amber-300 bg-white p-4 text-neutral-900 shadow-xl motion-safe:transition-transform hover:-translate-y-1">
               <div className="flex items-center gap-3">
                 <Image src={`/hub/${t.icon}.webp`} alt="" width={64} height={64} />
                 <div>
@@ -71,6 +85,8 @@ export default function BudgetTrips() {
           </ul>
         </div>
       </div>
+      </div>
+      <GamosaBand />
     </section>
   );
 }

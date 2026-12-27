@@ -2,6 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { Playfair_Display } from "next/font/google";
+import GamosaBand from "@/components/gamosa-band";
+
+const playfair = Playfair_Display({ subsets: ["latin"], weight: ["600", "700"] });
 
 type Icon = "tour" | "stay" | "cab" | "boat" | "plane" | "paw" | "leaf" | "doc" | "homestay" | "outcab" | "ferry" | "trek";
 
@@ -46,11 +50,12 @@ export default function TravelHub() {
   const [tab, setTab] = useState("All");
 
   return (
-    <section id="travel-hub" className="relative z-10 rounded-t-[32px] bg-neutral-100 px-4 py-10 text-text-primary md:px-10 md:py-16">
+    <section id="travel-hub" className="relative z-10 rounded-t-[32px] bg-[#F3F7F1] px-4 py-10 text-text-primary md:px-10 md:py-16">
       <div className="mx-auto max-w-4xl">
         <div className="relative mb-4 aspect-[4/3] overflow-hidden rounded-3xl md:aspect-[21/9]">
           <Image src="/hub/banner.webp" alt="Illustration of tea gardens beside the Brahmaputra at sunrise" fill sizes="(min-width:896px) 896px, 100vw" className="object-cover object-[70%_center]" />
-          <h2 className="absolute left-5 top-5 max-w-[14rem] text-3xl font-bold leading-tight md:max-w-sm md:text-5xl">Where will Assam take you?</h2>
+          <div className="absolute inset-0 bg-gradient-to-br from-white/60 via-transparent to-transparent" />
+          <h2 className={`${playfair.className} absolute left-5 top-5 max-w-[14rem] text-3xl font-bold text-[#0F3D2E] leading-tight md:max-w-sm md:text-5xl`}>Where will Assam take you?</h2>
         </div>
 
         <div className="grid grid-cols-4 gap-2 md:gap-4">
@@ -67,7 +72,7 @@ export default function TravelHub() {
           </button>
         </div>
 
-        <h2 className="mt-10 text-2xl font-bold">Trip ideas</h2>
+        <h2 className={`${playfair.className} mt-10 text-3xl font-bold text-[#0F3D2E]`}>Trip ideas</h2>
         <div className="mt-3 flex gap-2 overflow-x-auto">
           {TABS.map((t) => (
             <button key={t} type="button" onClick={() => setTab(t)} aria-pressed={tab === t}
@@ -79,19 +84,20 @@ export default function TravelHub() {
         <div className="mt-4 flex snap-x gap-3 overflow-x-auto pb-2">
           {OFFERS.filter((o) => tab === "All" || o.tab === tab).map((o) => (
             <a key={o.title} href={ask(o.title)} target="_blank" rel="noopener noreferrer"
-              className="relative h-44 w-72 shrink-0 snap-center overflow-hidden rounded-2xl">
+              className="relative h-52 w-72 shadow-lg shrink-0 snap-center overflow-hidden rounded-2xl">
               <Image src={o.image} alt="" fill sizes="288px" className="object-cover" />
-              <span className="absolute inset-x-0 bottom-0 bg-black/60 p-3 font-semibold text-white">{o.title}</span>
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4 pt-12 font-semibold text-white">{o.title}</span>
             </a>
           ))}
         </div>
 
+        <div className="mt-10 overflow-hidden rounded-xl"><GamosaBand /></div>
         <div className="mt-8 rounded-3xl bg-[#4A2E1B] p-5 text-center text-white md:p-8">
-          <h2 className="text-2xl font-bold md:text-3xl">Unexplored villages of Assam</h2>
+          <h2 className={`${playfair.className} text-3xl font-bold text-amber-200 md:text-4xl`}>Unexplored villages of Assam</h2>
           <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
             {VILLAGES.map((v) => (
               <a key={v.name} href={ask(`${v.name} village trip`)} target="_blank" rel="noopener noreferrer"
-                className={`bg-white p-2 text-neutral-900 shadow-lg motion-safe:transition-transform hover:rotate-0 ${v.tilt}`}>
+                className={`relative rounded-sm bg-white p-2 pb-3 text-neutral-900 shadow-xl before:absolute before:-top-2 before:left-1/2 before:z-10 before:h-4 before:w-12 before:-translate-x-1/2 before:bg-amber-100/80 hover:scale-105 motion-safe:transition-transform hover:rotate-0 ${v.tilt}`}>
                 <span className="relative block aspect-[4/3]">
                   <Image src={v.image} alt="" fill sizes="(min-width:768px) 200px, 45vw" className="object-cover" />
                 </span>
