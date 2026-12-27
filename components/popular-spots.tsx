@@ -10,27 +10,23 @@ import { useToast } from "@/components/ui/toast";
 
 const SPOTS = [
   {
-    key: "santorini",
+    key: "majuli",
     image: "/travel-images/0a96943f1916d715e834aab34919e7be.jpg",
     tag: "Featured",
-    title: "Santorini Sunset Tour",
-    rating: "4.9",
-    reviews: "3.5k",
-    location: "Greece, Mediterranean Sea",
-    duration: "3 Days",
-    price: "$1,000",
-    showPrice: true,
+    title: "Majuli River Island",
+    location: "Majuli, Assam",
+    duration: null,
+    price: null,
+    showPrice: false,
     span: "md:col-span-2 md:row-span-2" as const,
     emoji: "🌄",
   },
   {
-    key: "amalfi",
+    key: "kaziranga",
     image: "/travel-images/0fa4c41f84e6f6e70057623bc670741c.jpg",
     tag: "Adventure",
-    title: "Amalfi Coast Drive",
-    rating: "4.8",
-    reviews: "2.5k",
-    location: "Italy, Southern Europe",
+    title: "Kaziranga Safari",
+    location: "Golaghat and Nagaon, Assam",
     duration: null,
     price: null,
     showPrice: false,
@@ -38,13 +34,11 @@ const SPOTS = [
     emoji: "🚗",
   },
   {
-    key: "dubrovnik",
+    key: "sivasagar",
     image: "/travel-images/1babc905994f380026708c0f1c038d8c.jpg",
     tag: "Heritage",
-    title: "Dubrovnik Old Town",
-    rating: "4.7",
-    reviews: "1.5k",
-    location: "Croatia, Adriatic Coast",
+    title: "Sivasagar Ahom Heritage",
+    location: "Sivasagar, Assam",
     duration: null,
     price: null,
     showPrice: false,
@@ -184,13 +178,6 @@ export default function PopularSpots() {
                 <div className="absolute inset-x-3 top-3 flex items-center justify-between md:inset-x-4 md:top-4">
                   <span className="rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-semibold text-text-primary shadow-sm md:text-xs">
                     {spot.tag}
-                  </span>
-                  <span className="flex items-center gap-1 rounded-full bg-black/40 px-2.5 py-1.5 text-xs font-semibold text-white backdrop-blur-md md:px-3">
-                    <span className="text-accent-green">★</span>
-                    {spot.rating}
-                    <span className="font-normal text-white/70">
-                      ({spot.reviews})
-                    </span>
                   </span>
                 </div>
 

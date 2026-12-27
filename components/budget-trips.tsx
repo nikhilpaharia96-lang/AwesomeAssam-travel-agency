@@ -2,19 +2,13 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { TRIPS } from "@/lib/trips";
 import { Playfair_Display } from "next/font/google";
 import GamosaBand from "@/components/gamosa-band";
 
 const playfair = Playfair_Display({ subsets: ["latin"], weight: ["600", "700"] });
 
-// SAMPLE data: replace with real trips and prices before launch.
-const TRIPS = [
-  { name: "Guwahati river and temple day", days: 1, price: 800, icon: "ferry", includes: "Ferry, local bus, one meal", womenOnly: false },
-  { name: "Sualkuchi silk village walk", days: 1, price: 600, icon: "tour", includes: "Shared transport, guide", womenOnly: true },
-  { name: "Majuli backpacking", days: 3, price: 3500, icon: "stay", includes: "Ferry, homestay, breakfast", womenOnly: false },
-  { name: "Kaziranga group weekend", days: 2, price: 4500, icon: "paw", includes: "Shared cab, dorm stay, safari share", womenOnly: false },
-  { name: "Haflong hill trek", days: 3, price: 4800, icon: "trek", includes: "Shared cab, homestay, trek lead", womenOnly: false },
-];
 const MAX = 5000;
 
 const ask = (text: string) => `https://wa.me/?text=${encodeURIComponent(text)}`;
@@ -60,7 +54,7 @@ export default function BudgetTrips() {
               <div className="flex items-center gap-3">
                 <Image src={`/hub/${t.icon}.webp`} alt="" width={64} height={64} />
                 <div>
-                  <h3 className="font-bold leading-tight">{t.name}</h3>
+                  <h3 className="font-bold leading-tight"><Link href={`/trips/${t.slug}`} className="underline">{t.name}</Link></h3>
                   <p className="text-sm text-neutral-600">{t.days} {t.days === 1 ? "day" : "days"}{t.womenOnly && ", women only"}</p>
                 </div>
               </div>

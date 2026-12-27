@@ -1,3 +1,4 @@
+import AppNav from "@/components/app-nav";
 import type { Metadata } from "next";
 import { Syne, Space_Grotesk } from "next/font/google";
 import "./globals.css";
@@ -47,7 +48,11 @@ export default function RootLayout({
       >
         <ToastProvider>
           <Preloader>
-            <SmoothScrollProvider>{children}</SmoothScrollProvider>
+            <SmoothScrollProvider>
+              {children}
+              <div className="h-20 md:hidden" />
+              <AppNav />
+            </SmoothScrollProvider>
           </Preloader>
         </ToastProvider>
       </body>
