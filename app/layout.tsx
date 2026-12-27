@@ -17,18 +17,18 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["300", "400", "500", "600", "700"],
 });
 
-const title = "AwesomeAssam Tourism | Explore Assam & Northeast India";
+const title = "Assam Travel Agency | Explore Assam & Northeast India";
 const description =
-  "Explore Assam with AwesomeAssam Tourism: authentic Assamese culture, wildlife, tea gardens, rivers, mountains and heritage across Northeast India.";
+  "Explore Assam with Assam Travel Agency: authentic Assamese culture, wildlife, tea gardens, rivers, mountains and heritage across Northeast India.";
 
 export const metadata: Metadata = {
   title,
   description,
-  applicationName: "AwesomeAssam Tourism",
+  applicationName: "Assam Travel Agency",
   openGraph: {
     title,
     description,
-    siteName: "AwesomeAssam Tourism",
+    siteName: "Assam Travel Agency",
     type: "website",
     locale: "en_IN",
   },

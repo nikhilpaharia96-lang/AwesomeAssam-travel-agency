@@ -11,19 +11,19 @@ import { useToast } from "@/components/ui/toast";
 const BLOG_CARDS = [
   {
     image: "/travel-images/0a96943f1916d715e834aab34919e7be.jpg",
-    title: "Hidden Gems of Southeast Asia",
+    title: "Kaziranga by Jeep",
     date: "Dec 5, 2025",
     category: "Asia",
   },
   {
     image: "/travel-images/0fa4c41f84e6f6e70057623bc670741c.jpg",
-    title: "A Guide to Coastal Escapes",
+    title: "Temples and Ahom Heritage",
     date: "Nov 18, 2025",
     category: "Coastal",
   },
   {
     image: "/travel-images/1babc905994f380026708c0f1c038d8c.jpg",
-    title: "Mountain Trails Worth the Climb",
+    title: "Villages of the Brahmaputra",
     date: "Oct 30, 2025",
     category: "Adventure",
   },
@@ -37,7 +37,7 @@ const MOSAIC = [
 
 const FEATURED = {
   image: "/travel-images/911f4d44cff2a44ffe3c206589fa738f.jpg",
-  title: "Chasing Golden Hour Across the Horizon",
+  title: "Golden Hour on the Brahmaputra",
   date: "Nov 28, 2025",
 };
 

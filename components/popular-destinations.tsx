@@ -9,31 +9,31 @@ import { useToast } from "@/components/ui/toast";
 
 const DESTINATIONS = [
   {
-    from: "Dhaka",
-    to: "Thailand",
+    from: "Guwahati",
+    to: "Kaziranga",
     date: "Fri, May 21 - Mon, Jun 10",
-    price: "$670.00",
+    price: "On request",
     image: "/travel-images/918a169bbf090069562831cff42108b1.jpg",
   },
   {
-    from: "Dhaka",
-    to: "Tokyo",
+    from: "Guwahati",
+    to: "Majuli",
     date: "Fri, May 21 - Mon, Jun 10",
-    price: "$670.00",
+    price: "On request",
     image: "/travel-images/b55e27b99cc7b9ac2a9880e6087c8dc7.jpg",
   },
   {
-    from: "Dhaka",
-    to: "Chicago",
+    from: "Guwahati",
+    to: "Kamakhya",
     date: "Fri, May 21 - Mon, Jun 10",
-    price: "$670.00",
+    price: "On request",
     image: "/travel-images/b917fdc63744ad30426969f6d5402ce8.jpg",
   },
   {
-    from: "Dhaka",
-    to: "Cox's bazar",
+    from: "Guwahati",
+    to: "Haflong",
     date: "Fri, May 21 - Mon, Jun 10",
-    price: "$670.00",
+    price: "On request",
     image: "/travel-images/bbd7a6fd1334471c8a774dcd5c4cf27b.jpg",
   },
 ];

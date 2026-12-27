@@ -39,13 +39,10 @@ export default function Hero() {
 
       scrollTl.to(
         contentRef.current,
-        {
-          y: -60,
-          opacity: 0,
-          ease: "power1.in",
-        },
+        { y: -60, autoAlpha: 0, ease: "none", duration: 0.3 },
         0
       );
+      scrollTl.to({}, { duration: 0.7 });
 
       const tl = gsap.timeline({ delay: 0.2 });
       tl.fromTo(
@@ -88,7 +85,7 @@ export default function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="sticky top-0 z-0 min-h-[100svh] bg-white p-2 md:p-5"
+      className="relative z-0 min-h-[100svh] bg-white p-2 md:p-5"
     >
       <div className="relative flex h-[calc(100svh-1rem)] w-full flex-col items-center justify-center overflow-hidden rounded-[24px] bg-bg-dark pb-36 pt-20 md:h-[calc(100svh-2.5rem)] md:pb-20 md:rounded-[40px]">
         <HeroScrollCanvas
@@ -132,7 +129,7 @@ export default function Hero() {
             className="mt-3 max-w-[560px] text-sm leading-relaxed text-white/80 md:mt-4 md:text-base"
           >
             Authentic Assamese culture, wildlife, tea gardens, rivers, mountains
-            and heritage: memorable travel experiences with AwesomeAssam Tourism.
+            and heritage: memorable travel experiences with Assam Travel Agency.
           </p>
         </div>
       </div>

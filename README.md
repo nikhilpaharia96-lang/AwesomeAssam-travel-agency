@@ -1,4 +1,4 @@
-# AwesomeAssam Tourism
+# Assam Travel Agency
 
 Explore Assam and discover the beauty of Northeast India: authentic Assamese culture, wildlife, tea gardens, rivers, mountains and heritage.
 

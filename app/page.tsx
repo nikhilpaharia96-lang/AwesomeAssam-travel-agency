@@ -7,8 +7,6 @@ import AdventuresGallery from "@/components/adventures-gallery";
 import ParallaxGallery from "@/components/parallax-gallery";
 import WhyChoose from "@/components/why-choose";
 import PopularSpots from "@/components/popular-spots";
-import ConstellationTestimonials from "@/components/constellation-testimonials";
-import TravelNetwork from "@/components/travel-network";
 import Footer from "@/components/footer";
 
 export default function Home() {
@@ -24,9 +22,8 @@ export default function Home() {
         <ParallaxGallery />
         <WhyChoose />
         <PopularSpots />
-        <ConstellationTestimonials />
-        <TravelNetwork />
       </main>
+      <p className="bg-black py-2 text-center text-xs text-white">Demo: images are AI-generated. Private agency, not a government website.</p>
       <Footer />
     </>
   );

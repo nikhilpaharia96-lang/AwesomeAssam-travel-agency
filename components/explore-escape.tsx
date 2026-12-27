@@ -19,19 +19,19 @@ const GOLD = "#C9A26D";
 const CARDS = [
   {
     key: "coastal",
-    title: "Coastal\nRetreats",
-    text: "Relax by the ocean and rejuvenate.",
+    title: "Tea Garden\nEscapes",
+    text: "Slow mornings among the tea.",
     image: "/travel-images/e7f9c5996ffd239cb580afcbaf7b39be.jpg",
     variant: "framed" as const,
-    toast: "Discover stunning coastal retreats near you!",
+    toast: "Discover stunning tea garden stays!",
   },
   {
     key: "water",
-    title: "Water\nAdventures",
-    text: "Dive into crystal clear waters.",
+    title: "Brahmaputra\nCruises",
+    text: "Sail into the sunset.",
     image: "/travel-images/ed65027a80e9751a36aa504460ba7694.jpg",
     variant: "overlay" as const,
-    toast: "Ready to dive in? We'll plan your water adventure!",
+    toast: "We'll plan your river cruise!",
   },
   {
     key: "cultural",
@@ -43,7 +43,7 @@ const CARDS = [
   },
   {
     key: "mountain",
-    title: "Mountain\nEscapes",
+    title: "Hill\nRetreats",
     text: "Breathe in the wild and find your calm.",
     image: "/travel-images/fa6dec2785180e3f6486b6bf762d5292.jpg",
     variant: "overlay" as const,

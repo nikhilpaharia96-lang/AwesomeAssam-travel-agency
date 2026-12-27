@@ -130,7 +130,7 @@ export default function Footer() {
                   strokeLinejoin="round"
                 />
               </svg>
-              <span className="font-display text-xl font-bold">AwesomeAssam Tourism</span>
+              <span className="font-display text-xl font-bold">Assam Travel Agency</span>
             </button>
             <p className="mt-4 max-w-xs text-sm font-bold leading-relaxed text-text-primary">
               Explore Assam and discover Northeast India: authentic culture,
@@ -194,7 +194,7 @@ export default function Footer() {
 
         <div className="mt-auto flex flex-col items-center justify-between gap-4 pt-6 md:flex-row md:pt-8">
           <p className="text-xs font-bold text-text-primary">
-            © 2026 AwesomeAssam Tourism. All rights reserved.
+            © 2026 Assam Travel Agency. All rights reserved.
           </p>
           <div className="flex items-center gap-3">
             {SOCIALS.map((social) => (
