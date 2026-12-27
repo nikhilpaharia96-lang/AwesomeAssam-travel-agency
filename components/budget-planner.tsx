@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 // DEMO figures in rupees per person from Guwahati. Replace with real quotes before launch.
 // travel = return transport; stay, food = per day or night; fun = entry fees and local rides.
@@ -18,6 +18,15 @@ const total = (t: (typeof TRIPS)[number]) => t.travel + t.stay * (t.days - 1) + 
 export default function BudgetPlanner() {
   const [budget, setBudget] = useState(6000);
   const [days, setDays] = useState(3);
+  useEffect(() => {
+    const onSearch = (e: Event) => {
+      const { budget, days } = (e as CustomEvent<{ budget: number; days: number }>).detail;
+      setBudget(budget);
+      setDays(days);
+    };
+    window.addEventListener("budget-search", onSearch);
+    return () => window.removeEventListener("budget-search", onSearch);
+  }, []);
   const fits = TRIPS.filter((t) => t.days <= days && total(t) <= budget).sort((a, b) => total(b) - total(a));
   const longEnough = TRIPS.filter((t) => t.days <= days);
   const cheapest = longEnough.length ? Math.min(...longEnough.map(total)) : 0;
