@@ -92,6 +92,7 @@ export default function Hero() {
           progressRef={progressRef}
           className="absolute inset-0 h-full w-full"
         />
+        <img src="/decor/mist.webp" alt="" aria-hidden className="decor-mist pointer-events-none absolute bottom-0 left-0 h-2/3 w-full scale-125 object-cover mix-blend-screen" />
         <div
           ref={contentRef}
           className="relative z-10 flex -translate-y-10 flex-col items-center px-4 text-center [text-shadow:0_2px_16px_rgba(0,0,0,0.5)] md:-translate-y-16 md:px-6"

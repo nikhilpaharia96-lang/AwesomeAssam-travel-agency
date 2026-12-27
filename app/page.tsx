@@ -7,6 +7,7 @@ import AdventuresGallery from "@/components/adventures-gallery";
 import ParallaxGallery from "@/components/parallax-gallery";
 import WhyChoose from "@/components/why-choose";
 import PopularSpots from "@/components/popular-spots";
+import { GamosaBorder, RiverBand, CultureShowcase, TeaBand } from "@/components/decor";
 import Footer from "@/components/footer";
 
 export default function Home() {
@@ -15,6 +16,8 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <GamosaBorder />
+        <RiverBand />
         <ExploreEscape />
         <PopularDestinations />
         <LetsDrive />
@@ -22,6 +25,9 @@ export default function Home() {
         <ParallaxGallery />
         <WhyChoose />
         <PopularSpots />
+        <CultureShowcase />
+        <TeaBand />
+        <GamosaBorder />
       </main>
       <p className="bg-black py-2 text-center text-xs text-white">Demo: images are AI-generated. Private agency, not a government website.</p>
       <Footer />
