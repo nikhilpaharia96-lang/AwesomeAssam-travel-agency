@@ -5,7 +5,7 @@ const VILLAGES = [
   ["Panimur", "Known for its waterfall in Dima Hasao."],
 ];
 
-export const metadata = { title: "Villages of Assam | Assam Travel Agency" };
+export const metadata = { title: "Villages of Assam | BackpackBuddy" };
 
 export default function Page() {
   return (

@@ -47,7 +47,7 @@ export default function Preloader({
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="px-6 text-center font-display text-3xl font-bold text-white md:text-5xl"
             >
-              Assam Travel Agency
+              BackpackBuddy
             </motion.p>
           </motion.div>
         )}

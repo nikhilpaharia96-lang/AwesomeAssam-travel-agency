@@ -127,7 +127,7 @@ export default function Hero() {
             className="mt-3 max-w-[560px] text-sm leading-relaxed text-white/80 md:mt-4 md:text-base"
           >
             Authentic Assamese culture, wildlife, tea gardens, rivers, mountains
-            and heritage: memorable travel experiences with Assam Travel Agency.
+            and heritage: memorable travel experiences with BackpackBuddy.
           </p>
         </div>
       </div>

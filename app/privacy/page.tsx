@@ -1,4 +1,4 @@
-export const metadata = { title: "Privacy | Assam Travel Agency" };
+export const metadata = { title: "Privacy | BackpackBuddy" };
 
 export default function Page() {
   return (

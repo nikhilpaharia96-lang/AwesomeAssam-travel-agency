@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Assam Travel Agency",
-    short_name: "Assam Travel",
+    name: "BackpackBuddy",
+    short_name: "BackpackBuddy",
     start_url: "/",
     display: "standalone",
     background_color: "#0F3D2E",

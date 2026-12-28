@@ -1,4 +1,4 @@
-export const metadata = { title: "Safety rules | Assam Travel Agency" };
+export const metadata = { title: "Safety rules | BackpackBuddy" };
 
 const RULES = [
   "Group trips are for ages 18 and above.",

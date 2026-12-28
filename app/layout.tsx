@@ -25,18 +25,18 @@ import Preloader from "@/components/preloader";
 
 
 
-const title = "Assam Travel Agency | Explore Assam & Northeast India";
+const title = "BackpackBuddy | Budget travel around the world";
 const description =
-  "Explore Assam with Assam Travel Agency: authentic Assamese culture, wildlife, tea gardens, rivers, mountains and heritage across Northeast India.";
+  "BackpackBuddy: budget-friendly trips, tours, stays and food around the world.";
 
 export const metadata: Metadata = {
   title,
   description,
-  applicationName: "Assam Travel Agency",
+  applicationName: "BackpackBuddy",
   openGraph: {
     title,
     description,
-    siteName: "Assam Travel Agency",
+    siteName: "BackpackBuddy",
     type: "website",
     locale: "en_IN",
   },
