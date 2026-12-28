@@ -17,9 +17,9 @@ const ITEMS = [
 ];
 const KINDS = [["All", "tour"], ["Trips", "trek"], ["Tours", "ferry"], ["Stays", "homestay"], ["Food", "leaf"]];
 
-export default function Explorer() {
-  const [query, setQuery] = useState("");
-  const [budget, setBudget] = useState("");
+export default function Explorer({ initialQuery = "", initialBudget = "" }) {
+  const [query, setQuery] = useState(initialQuery);
+  const [budget, setBudget] = useState(initialBudget);
   const [kind, setKind] = useState("All");
   const q = query.trim().toLowerCase();
   const list = ITEMS.filter((i) =>

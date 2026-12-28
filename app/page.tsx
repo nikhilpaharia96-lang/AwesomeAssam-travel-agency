@@ -1,7 +1,6 @@
 import Navbar from "@/components/navbar";
 import Hero from "@/components/hero";
 import ExploreEscape from "@/components/explore-escape";
-import Explorer from "@/components/explorer";
 import PopularDestinations from "@/components/popular-destinations";
 import LetsDrive from "@/components/lets-drive";
 import AdventuresGallery from "@/components/adventures-gallery";
@@ -16,7 +15,6 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <Explorer />
         <ExploreEscape />
         <PopularDestinations />
         <LetsDrive />

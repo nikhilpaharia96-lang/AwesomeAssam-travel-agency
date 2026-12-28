@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "@/lib/gsap-config";
 import HeroScrollCanvas from "@/components/hero-scroll-canvas";
-import SearchWidget from "@/components/search-widget";
+import HeroSearch from "@/components/hero-search";
 
 export default function Hero() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -85,7 +85,7 @@ export default function Hero() {
       ref={sectionRef}
       className="relative z-0 min-h-[100svh] bg-white p-2 md:p-5"
     >
-      <div className="relative flex h-[calc(100svh-1rem)] w-full flex-col items-center justify-center overflow-hidden rounded-[24px] bg-bg-dark pb-36 pt-20 md:h-[calc(100svh-2.5rem)] md:pb-20 md:rounded-[40px]">
+      <div className="relative flex h-[calc(100svh-1rem)] w-full flex-col items-center justify-center overflow-hidden rounded-[24px] bg-bg-dark pb-52 pt-16 md:h-[calc(100svh-2.5rem)] md:pb-20 md:rounded-[40px]">
         <HeroScrollCanvas
           progressRef={progressRef}
           className="absolute inset-0 h-full w-full"
@@ -131,8 +131,8 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hero-search absolute bottom-6 left-0 right-0 z-20 flex justify-center px-3 md:bottom-10 md:px-6">
-        <SearchWidget progressRef={progressRef} />
+      <div className="hero-search absolute bottom-24 left-0 right-0 z-20 flex justify-center px-3 md:bottom-10 md:px-6">
+        <HeroSearch />
       </div>
     </section>
   );
