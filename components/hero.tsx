@@ -76,8 +76,8 @@ export default function Hero() {
     return () => ctx.revert();
   }, []);
 
-  const headingLine1 = "Explore Assam,";
-  const headingLine2 = "Discover the Northeast.";
+  const headingLine1 = "See the world,";
+  const headingLine2 = "on a small budget.";
 
   return (
     <section
@@ -126,8 +126,7 @@ export default function Hero() {
             ref={subRef}
             className="mt-3 max-w-[560px] text-sm leading-relaxed text-white/80 md:mt-4 md:text-base"
           >
-            Authentic Assamese culture, wildlife, tea gardens, rivers, mountains
-            and heritage: memorable travel experiences with BackpackBuddy.
+            Budget trips, tours, stays and food, with room for new friends.
           </p>
         </div>
       </div>

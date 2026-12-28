@@ -29,11 +29,11 @@ export default function Explorer() {
   const field = "mt-1 w-full rounded-xl border border-neutral-300 p-3 font-normal text-neutral-900";
 
   return (
-    <main className="min-h-screen bg-[#F4F7F5]">
-      <header className="rounded-b-[2.5rem] bg-gradient-to-br from-[#0F3D2E] to-[#0B6B72] px-4 pb-8 pt-10 text-white">
+    <section id="explore" className="relative z-10 bg-[#F4F7F5] text-neutral-900">
+      <header className="rounded-b-[2.5rem] bg-gradient-to-br from-[#0F3D2E] to-[#0B6B72] px-4 pb-8 pt-12 text-white">
         <div className="mx-auto max-w-4xl">
           <p className="text-lg font-bold text-amber-300">BackpackBuddy</p>
-          <h1 className="font-playfair mt-3 text-4xl font-bold md:text-6xl">See the world on a small budget</h1>
+          <h2 className="font-playfair mt-3 text-4xl font-bold md:text-6xl">Find your next trip</h2>
           <p className="mt-2 text-white/80">Trips, tours, stays and food, with room for new friends.</p>
           <div className="mt-6 grid gap-3 rounded-3xl bg-white p-4 text-sm font-semibold text-neutral-700 md:grid-cols-2">
             <label>Where to?
@@ -82,6 +82,6 @@ export default function Explorer() {
           ))}
         </ul>
       </div>
-    </main>
+    </section>
   );
 }
