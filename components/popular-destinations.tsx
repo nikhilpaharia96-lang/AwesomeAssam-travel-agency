@@ -1,198 +1,64 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { gsap } from "@/lib/gsap-config";
-import Reveal from "@/components/ui/reveal";
-import TiltCard from "@/components/ui/tilt-card";
-import { useToast } from "@/components/ui/toast";
+import Link from "next/link";
 
-const DESTINATIONS = [
-  {
-    from: "Guwahati",
-    to: "Kaziranga",
-    date: "Fri, May 21 - Mon, Jun 10",
-    price: "On request",
-    image: "/travel-images/918a169bbf090069562831cff42108b1.jpg",
-  },
-  {
-    from: "Guwahati",
-    to: "Majuli",
-    date: "Fri, May 21 - Mon, Jun 10",
-    price: "On request",
-    image: "/travel-images/b55e27b99cc7b9ac2a9880e6087c8dc7.jpg",
-  },
-  {
-    from: "Guwahati",
-    to: "Kamakhya",
-    date: "Fri, May 21 - Mon, Jun 10",
-    price: "On request",
-    image: "/travel-images/b917fdc63744ad30426969f6d5402ce8.jpg",
-  },
-  {
-    from: "Guwahati",
-    to: "Haflong",
-    date: "Fri, May 21 - Mon, Jun 10",
-    price: "On request",
-    image: "/travel-images/bbd7a6fd1334471c8a774dcd5c4cf27b.jpg",
-  },
+const img = (id: string) => `/travel-images/${id}.jpg`;
+const PLACES = [
+  { name: "Kaziranga", type: "Wildlife", note: "Home of the one-horned rhino", km: "200", season: "Nov to Apr", href: "/trips/kaziranga-group-weekend", image: img("918a169bbf090069562831cff42108b1") },
+  { name: "Majuli", type: "Culture", note: "River island of satras and mask makers", km: "300", season: "Oct to Mar", href: "/trips/majuli-backpacking", image: img("b55e27b99cc7b9ac2a9880e6087c8dc7") },
+  { name: "Kamakhya", type: "Culture", note: "Hilltop Shakti temple in Guwahati", km: "8", season: "Oct to Mar", href: "https://wa.me/?text=Hi%2C%20I%20want%20to%20visit%20Kamakhya", image: img("b917fdc63744ad30426969f6d5402ce8") },
+  { name: "Haflong", type: "Hills", note: "Green hills and a lake in Dima Hasao", km: "300", season: "Oct to Apr", href: "/trips/haflong-hill-trek", image: img("bbd7a6fd1334471c8a774dcd5c4cf27b") },
 ];
+const TYPES = ["All", "Wildlife", "Culture", "Hills"];
 
 export default function PopularDestinations() {
-  const railRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
-  const imagesRef = useRef<(HTMLDivElement | null)[]>([]);
-  const { showToast } = useToast();
-
-  const scrollBy = (dir: number) => {
-    const el = railRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * el.clientWidth * 0.8, behavior: "smooth" });
-  };
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      cardsRef.current.forEach((card, i) => {
-        if (!card) return;
-        gsap.fromTo(
-          card,
-          { opacity: 0, scale: 0.92, filter: "blur(8px)" },
-          {
-            opacity: 1,
-            scale: 1,
-            filter: "blur(0px)",
-            duration: 0.8,
-            delay: i * 0.1,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: card,
-              start: "top 90%",
-              toggleActions: "play none none none",
-            },
-          }
-        );
-      });
-
-      imagesRef.current.forEach((img, i) => {
-        if (!img) return;
-        const depth = i % 2 === 0 ? 24 : 36;
-        gsap.fromTo(
-          img,
-          { y: -depth },
-          {
-            y: depth,
-            ease: "none",
-            scrollTrigger: {
-              trigger: img,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          }
-        );
-      });
-    });
-    return () => ctx.revert();
-  }, []);
-
-  const handleDestinationClick = (dest: (typeof DESTINATIONS)[0]) => {
-    showToast(`Exploring ${dest.from} → ${dest.to} from ${dest.price}`, "info", "✈️");
-  };
+  const rail = useRef<HTMLUListElement>(null);
+  const [type, setType] = useState("All");
+  const move = (dir: number) =>
+    rail.current?.scrollBy({ left: dir * rail.current.clientWidth * 0.8, behavior: "smooth" });
 
   return (
-    <section id="popular-destinations" className="w-full pb-16 pt-20 md:pb-24 md:pt-32">
-      <div className="mb-8 flex items-end justify-between px-4 md:mb-10 md:px-10">
-        <Reveal>
-          <h2 className="font-display text-2xl font-bold md:text-4xl lg:text-5xl">
-            Popular <span className="font-normal">destination</span>
-          </h2>
-        </Reveal>
-        <div className="hidden items-center gap-3 md:flex">
-          <button
-            onClick={() => scrollBy(-1)}
-            aria-label="Previous"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-border-subtle transition-colors hover:bg-text-primary hover:text-white"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path
-                d="M10 3L5 8L10 13"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
-          <button
-            onClick={() => scrollBy(1)}
-            aria-label="Next"
-            className="flex h-12 w-12 items-center justify-center rounded-full border border-border-subtle transition-colors hover:bg-text-primary hover:text-white"
-          >
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path
-                d="M6 3L11 8L6 13"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
-          </button>
+    <section id="popular-destinations" className="w-full bg-[#F3F7F1] py-14 md:py-24">
+      <div className="flex items-end justify-between px-4 md:px-10">
+        <h2 className="font-playfair text-3xl font-bold text-[#0F3D2E] md:text-5xl">Popular destinations</h2>
+        <div className="hidden gap-3 md:flex">
+          {[-1, 1].map((d) => (
+            <button key={d} type="button" onClick={() => move(d)} aria-label={d < 0 ? "Previous" : "Next"}
+              className="h-11 w-11 rounded-full border border-emerald-800 text-emerald-800">{d < 0 ? "←" : "→"}</button>
+          ))}
         </div>
       </div>
 
-      <div
-        ref={railRef}
-        className="flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 md:gap-6 md:px-10 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {DESTINATIONS.map((dest, i) => (
-          <div
-            key={i}
-            ref={(el) => {
-              cardsRef.current[i] = el;
-            }}
-            className="w-[72vw] shrink-0 snap-start sm:w-[55vw] md:w-[calc(25%-1.2rem)] cursor-pointer"
-            onClick={() => handleDestinationClick(dest)}
-          >
-            <TiltCard className="group relative aspect-[3/4] w-full overflow-hidden rounded-2xl md:rounded-3xl">
-              <div
-                ref={(el) => {
-                  imagesRef.current[i] = el;
-                }}
-                className="absolute inset-[-8%]"
-              >
-                <Image
-                  src={dest.image}
-                  alt={`${dest.from} to ${dest.to}`}
-                  fill
-                  sizes="(max-width: 768px) 280px, 320px"
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-              </div>
-            </TiltCard>
-            <div className="mt-3 flex items-center gap-2 font-display text-sm font-semibold md:mt-4 md:text-base">
-              <span>{dest.from}</span>
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-                <path
-                  d="M1 7H13M13 7L8 2M13 7L8 12"
-                  stroke="#0B0F0D"
-                  strokeWidth="1.3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
-              <span>{dest.to}</span>
-            </div>
-            <p className="mt-1 text-xs text-text-muted md:text-sm">{dest.date}</p>
-            <p className="mt-1 text-xs font-medium md:text-sm">From {dest.price}</p>
-          </div>
+      <div className="mt-4 flex gap-2 overflow-x-auto px-4 md:px-10">
+        {TYPES.map((t) => (
+          <button key={t} type="button" onClick={() => { setType(t); rail.current?.scrollTo({ left: 0 }); }} aria-pressed={type === t}
+            className={`rounded-full px-4 py-2 text-sm font-semibold ${type === t ? "bg-emerald-800 text-white" : "bg-white text-emerald-900"}`}>
+            {t}
+          </button>
         ))}
       </div>
 
-      {/* Mobile swipe hint */}
-      <p className="mt-3 px-4 text-center text-xs text-text-muted md:hidden">
-        ← Swipe to see more →
-      </p>
+      <ul ref={rail} className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 md:scroll-px-10 md:px-10">
+        {PLACES.filter((p) => type === "All" || p.type === type).map((p) => (
+          <li key={p.name} className="w-[78vw] shrink-0 snap-start sm:w-[45vw] md:w-80">
+            <Link href={p.href} className="group relative block aspect-[3/4] overflow-hidden rounded-3xl shadow-xl">
+              <Image src={p.image} alt={p.name} fill sizes="(max-width: 768px) 78vw, 320px"
+                className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-110" />
+              <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-emerald-900">{p.type}</span>
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-4 pt-20 text-white">
+                <span className="font-playfair block text-3xl font-bold">{p.name}</span>
+                <span className="mt-1 block text-sm">{p.note}</span>
+                <span className="mt-2 block text-xs text-amber-200">About {p.km} km from {p.name === "Kamakhya" ? "Guwahati station" : "Guwahati"} · Best {p.season}</span>
+                <span className="mt-3 inline-block rounded-full bg-amber-300 px-4 py-1.5 text-sm font-bold text-neutral-900">
+                  {p.href.startsWith("/") ? "View trip" : "Ask on WhatsApp"}
+                </span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
