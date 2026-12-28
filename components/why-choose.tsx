@@ -5,12 +5,6 @@ import { gsap } from "@/lib/gsap-config";
 import Reveal from "@/components/ui/reveal";
 import TiltCard from "@/components/ui/tilt-card";
 
-const STATS = [
-  { value: 12, suffix: "k", label: "Happy and Satisfied Travelers" },
-  { value: 10, suffix: "yrs", label: "Proven Travel Industry Experience" },
-  { value: 50, suffix: "+", label: "Destinations Covered" },
-];
-
 const FEATURES = [
   {
     icon: (
@@ -52,70 +46,11 @@ const FEATURES = [
   },
 ];
 
-const SOCIALS = [
-  {
-    label: "Instagram",
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-        <rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" strokeWidth="1.6" />
-        <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.6" />
-        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" />
-      </svg>
-    ),
-  },
-  {
-    label: "Facebook",
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M14 8.5h2V5h-2c-2.2 0-4 1.8-4 4v2H8v3h2v6h3v-6h2.2l.8-3H13V9c0-.3.2-.5.5-.5Z"
-          stroke="currentColor"
-          strokeWidth="1.4"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
-  },
-  {
-    label: "Twitter",
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M21 5.5c-.7.3-1.5.6-2.3.7a4 4 0 0 0 1.7-2.2c-.8.5-1.7.8-2.6 1a4 4 0 0 0-6.9 3.6A11.3 11.3 0 0 1 2.9 4.3a4 4 0 0 0 1.2 5.3c-.6 0-1.2-.2-1.7-.5v.1a4 4 0 0 0 3.2 3.9c-.6.1-1.2.2-1.8.1a4 4 0 0 0 3.7 2.7A8 8 0 0 1 2 17.4a11.3 11.3 0 0 0 6.1 1.8c7.3 0 11.3-6.1 11.3-11.3v-.5c.8-.6 1.4-1.3 1.9-2.1Z"
-          stroke="currentColor"
-          strokeWidth="1.2"
-          strokeLinejoin="round"
-        />
-      </svg>
-    ),
-  },
-];
-
 export default function WhyChoose() {
-  const statRefs = useRef<(HTMLParagraphElement | null)[]>([]);
   const cardsRef = useRef<(HTMLDivElement | null)[]>([]);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      statRefs.current.forEach((el, i) => {
-        if (!el) return;
-        const { value, suffix } = STATS[i];
-        const counter = { n: 0 };
-        gsap.to(counter, {
-          n: value,
-          duration: 1.6,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 88%",
-            toggleActions: "play none none none",
-          },
-          onUpdate: () => {
-            el.textContent = `${Math.round(counter.n)}${suffix}`;
-          },
-        });
-      });
-
       cardsRef.current.forEach((card, i) => {
         if (!card) return;
         gsap.fromTo(
@@ -193,46 +128,6 @@ export default function WhyChoose() {
             itineraries and round-the-clock support.
           </p>
 
-          <div className="mt-7 flex items-center gap-3">
-            {SOCIALS.map((s) => (
-              <a
-                key={s.label}
-                href="#"
-                aria-label={s.label}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-border-subtle text-text-primary transition-all duration-300 hover:-translate-y-0.5 hover:border-text-primary hover:bg-text-primary hover:text-white hover:shadow-floating"
-              >
-                {s.icon}
-              </a>
-            ))}
-          </div>
-
-          <div className="relative mt-11 grid grid-cols-3 gap-6 pt-9">
-            <div
-              aria-hidden
-              className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-black/15 to-transparent"
-            />
-            {STATS.map((stat, i) => (
-              <div key={stat.label} className="relative">
-                {i > 0 && (
-                  <span
-                    aria-hidden
-                    className="absolute -left-3 top-1 hidden h-9 w-px bg-black/10 sm:block"
-                  />
-                )}
-                <p
-                  ref={(el) => {
-                    statRefs.current[i] = el;
-                  }}
-                  className="font-display text-3xl font-bold tabular-nums text-text-primary md:text-4xl"
-                >
-                  0{stat.suffix}
-                </p>
-                <p className="mt-1.5 text-xs leading-snug text-text-muted md:text-sm">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
-          </div>
         </Reveal>
 
         <div className="relative flex flex-col gap-4">
