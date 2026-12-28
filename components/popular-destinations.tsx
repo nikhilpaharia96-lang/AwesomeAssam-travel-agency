@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import GamosaBand from "@/components/gamosa-band";
 
 const img = (id: string) => `/travel-images/${id}.jpg`;
 const PLACES = [
@@ -20,39 +21,47 @@ const TYPES = ["All", "Wildlife", "Culture", "Hills", "Tea", "River"];
 export default function PopularDestinations() {
   const rail = useRef<HTMLUListElement>(null);
   const [type, setType] = useState("All");
+  const [progress, setProgress] = useState(0);
+  const onScroll = () => {
+    const el = rail.current;
+    if (el) setProgress(el.scrollLeft / Math.max(1, el.scrollWidth - el.clientWidth));
+  };
   const move = (dir: number) =>
     rail.current?.scrollBy({ left: dir * rail.current.clientWidth * 0.8, behavior: "smooth" });
 
   return (
-    <section id="popular-destinations" className="w-full bg-[#F3F7F1] py-14 md:py-24">
-      <div className="flex items-end justify-between px-4 md:px-10">
-        <h2 className="font-playfair text-3xl font-bold text-[#0F3D2E] md:text-5xl">Popular destinations</h2>
+    <section id="popular-destinations" className="w-full bg-gradient-to-b from-[#0F3D2E] to-[#06241A] text-white">
+      <GamosaBand />
+      <div className="py-14 md:py-20">
+      <p className="px-4 text-xs font-bold uppercase tracking-[0.25em] text-amber-300 md:px-10">Explore Assam</p>
+      <div className="mt-2 flex items-end justify-between px-4 md:px-10">
+        <h2 className="font-playfair text-3xl font-bold md:text-5xl">Popular destinations</h2>
         <div className="hidden gap-3 md:flex">
           {[-1, 1].map((d) => (
             <button key={d} type="button" onClick={() => move(d)} aria-label={d < 0 ? "Previous" : "Next"}
-              className="h-11 w-11 rounded-full border border-emerald-800 text-emerald-800">{d < 0 ? "←" : "→"}</button>
+              className="h-11 w-11 rounded-full border border-amber-300 text-amber-300">{d < 0 ? "←" : "→"}</button>
           ))}
         </div>
       </div>
 
-      <p className="mt-2 px-4 text-xs text-neutral-600 md:px-10">Demo listing: distances, seasons and photos are illustrative.</p>
+      <p className="mt-2 px-4 text-xs text-white/70 md:px-10">Demo listing: distances, seasons and photos are illustrative.</p>
 
       <div className="mt-4 flex gap-2 overflow-x-auto px-4 md:px-10">
         {TYPES.map((t) => (
-          <button key={t} type="button" onClick={() => { setType(t); rail.current?.scrollTo({ left: 0 }); }} aria-pressed={type === t}
-            className={`rounded-full px-4 py-2 text-sm font-semibold ${type === t ? "bg-emerald-800 text-white" : "bg-white text-emerald-900"}`}>
-            {t}
+          <button key={t} type="button" onClick={() => { setType(t); setProgress(0); rail.current?.scrollTo({ left: 0 }); }} aria-pressed={type === t}
+            className={`rounded-full px-4 py-2 text-sm font-semibold ${type === t ? "bg-amber-300 text-neutral-900" : "border border-white/25 text-white"}`}>
+            {t} <span className="opacity-60">{t === "All" ? PLACES.length : PLACES.filter((p) => p.type === t).length}</span>
           </button>
         ))}
       </div>
 
-      <ul ref={rail} className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 md:scroll-px-10 md:px-10">
+      <ul ref={rail} onScroll={onScroll} className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-4 md:scroll-px-10 md:px-10">
         {PLACES.filter((p) => type === "All" || p.type === type).map((p) => (
           <li key={p.name} className="w-[78vw] shrink-0 snap-start sm:w-[45vw] md:w-80">
-            <Link href={p.href} className="group relative block aspect-[3/4] overflow-hidden rounded-3xl shadow-xl">
+            <Link href={p.href} className="group relative block aspect-[3/4] overflow-hidden rounded-t-[10rem] rounded-b-3xl border border-amber-300/60 shadow-2xl motion-safe:transition-transform active:scale-[0.98]">
               <Image src={p.image} alt={p.name} fill sizes="(max-width: 768px) 78vw, 320px"
                 className="object-cover transition-transform duration-700 motion-safe:group-hover:scale-110" />
-              <span className="absolute left-3 top-3 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-emerald-900">{p.type}</span>
+              <span className="absolute left-1/2 top-6 -translate-x-1/2 rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-emerald-900">{p.type}</span>
               <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-4 pt-20 text-white">
                 <span className="font-playfair block text-3xl font-bold">{p.name}</span>
                 <span className="mt-1 block text-sm">{p.note}</span>
@@ -65,6 +74,11 @@ export default function PopularDestinations() {
           </li>
         ))}
       </ul>
+      <div aria-hidden="true" className="mx-auto mt-3 h-1 w-32 overflow-hidden rounded-full bg-white/20">
+        <div className="h-full w-1/3 rounded-full bg-amber-300" style={{ transform: `translateX(${progress * 200}%)` }} />
+      </div>
+      </div>
+      <GamosaBand />
     </section>
   );
 }
