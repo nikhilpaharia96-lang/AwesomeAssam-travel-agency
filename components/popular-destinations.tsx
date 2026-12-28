@@ -10,8 +10,12 @@ const PLACES = [
   { name: "Majuli", type: "Culture", note: "River island of satras and mask makers", km: "300", season: "Oct to Mar", href: "/trips/majuli-backpacking", image: img("b55e27b99cc7b9ac2a9880e6087c8dc7") },
   { name: "Kamakhya", type: "Culture", note: "Hilltop Shakti temple in Guwahati", km: "8", season: "Oct to Mar", href: "https://wa.me/?text=Hi%2C%20I%20want%20to%20visit%20Kamakhya", image: img("b917fdc63744ad30426969f6d5402ce8") },
   { name: "Haflong", type: "Hills", note: "Green hills and a lake in Dima Hasao", km: "300", season: "Oct to Apr", href: "/trips/haflong-hill-trek", image: img("bbd7a6fd1334471c8a774dcd5c4cf27b") },
+  { name: "Sivasagar", type: "Culture", note: "Ahom-era temples and tanks", km: "360", season: "Oct to Mar", href: "https://wa.me/?text=Hi%2C%20I%20want%20to%20know%20about%20Sivasagar", image: img("1babc905994f380026708c0f1c038d8c") },
+  { name: "Manas", type: "Wildlife", note: "Forests near the Bhutan hills", km: "140", season: "Nov to Apr", href: "https://wa.me/?text=Hi%2C%20I%20want%20to%20know%20about%20Manas", image: img("0fa4c41f84e6f6e70057623bc670741c") },
+  { name: "Jorhat", type: "Tea", note: "Walk through working tea gardens", km: "300", season: "Oct to Apr", href: "https://wa.me/?text=Hi%2C%20I%20want%20to%20know%20about%20Jorhat", image: img("e7f9c5996ffd239cb580afcbaf7b39be") },
+  { name: "Brahmaputra Cruise", type: "River", note: "Sunset on the river", km: "5", season: "Oct to Mar", href: "https://wa.me/?text=Hi%2C%20I%20want%20to%20know%20about%20Brahmaputra%20Cruise", image: img("ed65027a80e9751a36aa504460ba7694") },
 ];
-const TYPES = ["All", "Wildlife", "Culture", "Hills"];
+const TYPES = ["All", "Wildlife", "Culture", "Hills", "Tea", "River"];
 
 export default function PopularDestinations() {
   const rail = useRef<HTMLUListElement>(null);
@@ -30,6 +34,8 @@ export default function PopularDestinations() {
           ))}
         </div>
       </div>
+
+      <p className="mt-2 px-4 text-xs text-neutral-600 md:px-10">Demo listing: distances, seasons and photos are illustrative.</p>
 
       <div className="mt-4 flex gap-2 overflow-x-auto px-4 md:px-10">
         {TYPES.map((t) => (
